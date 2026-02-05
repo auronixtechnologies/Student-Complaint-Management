@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Student Complaint Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="fw-bold">
+                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                </h1>
+                <a href="{% url 'create_complaint' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>New Complaint
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-0">Total</p>
+                            <h3 class="mb-0">{{ total }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-0">Pending</p>
+                            <h3 class="mb-0">{{ pending }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-0">In Progress</p>
+                            <h3 class="mb-0">{{ in_progress }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-0">Resolved</p>
+                            <h3 class="mb-0">{{ resolved }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Complaints -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-list-check me-2"></i>Recent Complaints
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if complaints %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for complaint in complaints %}
+                                        <tr>
+                                            <td class="fw-bold">{{ complaint.title|truncatewords:6 }}</td>
+                                            <td><span class="badge bg-light text-dark">{{ complaint.category.name }}</span></td>
+                                            <td>
+                                                <span class="badge" style="background-color: '{{ complaint.get_priority_color }}';">
+                                                    {{ complaint.get_priority_display }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {% if complaint.status == 'pending' %}
+                                                    <span class="badge bg-warning">{{ complaint.get_status_display }}</span>
+                                                {% elif complaint.status == 'in_progress' %}
+                                                    <span class="badge bg-info">{{ complaint.get_status_display }}</span>
+                                                {% elif complaint.status == 'resolved' %}
+                                                    <span class="badge bg-success">{{ complaint.get_status_display }}</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{{ complaint.get_status_display }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-muted">{{ complaint.created_at|date:"M d, Y" }}</td>
+                                            <td>
+                                                <a href="{% url 'complaint_detail' complaint.pk %}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye me-1"></i>View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="p-5 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                            </div>
+                            <h5 class="text-muted">No complaints yet</h5>
+                            <p class="text-muted mb-3">Start by submitting your first complaint</p>
+                            <a href="{% url 'create_complaint' %}" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-2"></i>Submit a Complaint
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

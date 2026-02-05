@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Student Complaint Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="row hero-section mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="bi bi-chat-dots-fill text-primary me-3"></i>
+                    Student Complaint Management System
+                </h1>
+                <p class="lead text-muted mb-4">
+                    A streamlined platform for students to submit, track, and resolve complaints with ease. 
+                    We are committed to ensuring your voice is heard and your concerns are addressed promptly.
+                </p>
+                {% if not user.is_authenticated %}
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4 gap-3">
+                            <i class="bi bi-person-plus me-2"></i>Get Started
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <a href="{% url 'create_complaint' %}" class="btn btn-primary btn-lg px-4 gap-3">
+                            <i class="bi bi-plus-circle me-2"></i>Submit Complaint
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-primary">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <h3 class="mt-3 mb-0">{{ total_complaints }}</h3>
+                    <p class="text-muted">Total Complaints</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3 class="mt-3 mb-0">{{ resolved_complaints }}</h3>
+                    <p class="text-muted">Resolved</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-warning">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <h3 class="mt-3 mb-0">{{ pending_complaints }}</h3>
+                    <p class="text-muted">Pending</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <h2 class="text-center mb-5 fw-bold">Why Choose Our System?</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card p-4 rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                        <h5 class="mb-3">Fast Processing</h5>
+                        <p class="text-muted">Quick complaint submission and priority-based processing ensures your concerns are addressed promptly.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card p-4 rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h5 class="mb-3">Real-time Tracking</h5>
+                        <p class="text-muted">Monitor your complaints in real-time with detailed updates at every stage of resolution.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card p-4 rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="mb-3">Secure & Private</h5>
+                        <p class="text-muted">Your complaints are secure and only accessible to authorized personnel for your privacy.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="feature-card p-4 rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-chat-left-dots"></i>
+                        </div>
+                        <h5 class="mb-3">Direct Communication</h5>
+                        <p class="text-muted">Engage in two-way communication with admins through comments and updates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    {% if not user.is_authenticated %}
+    <div class="row">
+        <div class="col-lg-8 mx-auto mb-5">
+            <div class="cta-section p-5 rounded-4 text-center">
+                <h3 class="mb-3 fw-bold">Ready to Submit Your First Complaint?</h3>
+                <p class="text-muted mb-4">Join our community and make your voice heard. Registration is quick and easy.</p>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Register Now
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

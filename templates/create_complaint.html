@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Edit{% else %}New{% endif %} Complaint - Student Complaint Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-light border-bottom">
+                    <h2 class="mb-0 fw-bold">
+                        {% if is_edit %}
+                            <i class="bi bi-pencil-square me-2"></i>Edit Complaint
+                        {% else %}
+                            <i class="bi bi-plus-circle me-2"></i>Submit New Complaint
+                        {% endif %}
+                    </h2>
+                </div>
+                <div class="card-body p-5">
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="id_student_id" class="form-label">
+                                <i class="bi bi-person-badge me-2"></i>Student ID
+                            </label>
+                            {{ form.student_id }}
+                            {% if form.student_id.errors %}
+                                <div class="invalid-feedback d-block">{{ form.student_id.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_title" class="form-label">
+                                <i class="bi bi-chat-left-text me-2"></i>Complaint Title
+                            </label>
+                            {{ form.title }}
+                            <small class="text-muted">Be specific and concise</small>
+                            {% if form.title.errors %}
+                                <div class="invalid-feedback d-block">{{ form.title.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_description" class="form-label">
+                                <i class="bi bi-card-text me-2"></i>Description
+                            </label>
+                            {{ form.description }}
+                            <small class="text-muted">Provide detailed information about your complaint</small>
+                            {% if form.description.errors %}
+                                <div class="invalid-feedback d-block">{{ form.description.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="id_category" class="form-label">
+                                    <i class="bi bi-folder-check me-2"></i>Category
+                                </label>
+                                {{ form.category }}
+                                {% if form.category.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.category.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="id_department" class="form-label">
+                                    <i class="bi bi-building me-2"></i>Department
+                                </label>
+                                {{ form.department }}
+                                <small class="text-muted">(Optional)</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="id_priority" class="form-label">
+                                    <i class="bi bi-exclamation-diamond me-2"></i>Priority
+                                </label>
+                                {{ form.priority }}
+                                {% if form.priority.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.priority.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="id_attachment" class="form-label">
+                                    <i class="bi bi-paperclip me-2"></i>Attachment
+                                </label>
+                                {{ form.attachment }}
+                                <small class="text-muted">(Optional - Image or PDF)</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {% if is_edit %}
+                                    <i class="bi bi-check-circle me-2"></i>Update Complaint
+                                {% else %}
+                                    <i class="bi bi-send me-2"></i>Submit Complaint
+                                {% endif %}
+                            </button>
+                            <a href="{% if is_edit %}{% url 'complaint_detail' complaint.pk %}{% else %}{% url 'dashboard' %}{% endif %}" 
+                               class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
